@@ -2,7 +2,7 @@
 Name: MC Pierre
 CS230: Section 005
 Data: Lego Stores in the USA and Canada
-URL: Link to your web application on Streamlit Cloud (if posted)
+URL: https://lego-store-explorer-project-kudhybqkstj9rxcboeyyn2.streamlit.app/
 Description:
 This program is an interactive Streamlit data explorer for LEGO store distribution in
 the U.S. and Canada. It uses only the provided spreadsheet data and organizes the app
@@ -27,16 +27,18 @@ from tab4_zip_clusters import zip_clusters_section
 from tab5_store_identities import store_identities_section
 
 
-st.set_page_config(page_title="LEGO Store Explorer", page_icon="🧱", layout="wide")
+st.set_page_config(page_title="LEGO Store Explorer", page_icon="woodenlego.jpg", layout="wide")
 
-BASE_DIR = Path(__file__).resolve().parent
+"""Constant used for repeated use throughout the coding program"""
+BASE_DIR = Path(__file__).resolve().parent # To make sure the data needed is being taken from the specified file with no mistakes or disruptions
 CSV_FILE = BASE_DIR / "LegoUSACanada(in).csv"
 
+# file 'requirements.txt' is there for the purpose of streaming the files from Github to Streamlit.io/cloud
 
 @st.cache_data
 # [FUNCCALL2]
 def load_data(file_path=CSV_FILE):
-    """Load and clean the LEGO store CSV file."""
+    """Loads and cleans the LEGO store CSV file."""
     df = pd.read_csv(file_path)
 
     # [COLUMNS]
@@ -57,7 +59,7 @@ def load_data(file_path=CSV_FILE):
 
 #[FUNC2P]
 def filter_data(dataframe, country_name, state_list=None):
-    """Filter the data by country and optionally by state/province list."""
+    """Filters the data by country and optionally by state/province list."""
     # [FILTER1]
     filtered = dataframe[dataframe["Country"] == country_name].copy()
     if state_list:
@@ -68,7 +70,7 @@ def filter_data(dataframe, country_name, state_list=None):
 
 #[FUNCRETURN2]
 def get_summary_stats(dataframe):
-    """Return summary metrics for a given dataframe."""
+    """Returns summary metrics for a given dataframe."""
     total_stores = len(dataframe)
     total_cities = dataframe["City"].nunique()
     total_states = dataframe["State"].nunique()
@@ -77,7 +79,7 @@ def get_summary_stats(dataframe):
 
 #[FUNCCALL2]
 def build_country_dict(dataframe):
-    """Create a dictionary of store counts by country."""
+    """Creates a dictionary of store counts by country."""
     counts = dataframe["Country"].value_counts().to_dict()
     # [DICTMETHOD]
     counts.setdefault("USA", 0)
@@ -86,7 +88,7 @@ def build_country_dict(dataframe):
 
 
 def homepage_section(dataframe):
-    """Render the homepage section."""
+    """Renders the homepage section."""
     st.header("Homepage")
     total_stores, total_cities, total_states = get_summary_stats(dataframe)
     country_dict = build_country_dict(dataframe)
@@ -100,6 +102,7 @@ def homepage_section(dataframe):
         "This project explores where LEGO stores are located in the U.S. and Canada and uses only the spreadsheet data to tell a story about distribution, edges, clusters, and naming patterns."
     )
 
+    """Video on a high traffic location as an example to give the user an idea on what's typically in a Lego store"""
     st.video("https://youtu.be/CG4CAaoxEUs?si=d-AanYaW-PWNYfJZ")
 
     video_quiz = st.radio(
@@ -150,7 +153,7 @@ def homepage_section(dataframe):
 
 
 def about_legos_section(dataframe):
-    """Render the About Legos section using only dataset-based framing."""
+    """Renders the About Legos section using only dataset-based framing."""
     st.header("How They Came About")
     st.write("This section introduces the idea behind the project, while going over a bit of the history of LEGO the company.")
 
@@ -159,9 +162,13 @@ def about_legos_section(dataframe):
         st.image("woodenlego.jpg")
 
     st.write(
-        "Lego began in 1932 as a Danish wooden toy company producing wooden ducks and cars. In 1949, the company introduced early interlocking bricks, and in 1958 the coupling system was patented."
+        "Background: Lego began in 1932 as a Danish wooden toy company producing wooden ducks and cars. In 1949, the company introduced early interlocking bricks, and in 1958 the coupling system was patented."
     )
+    st.write("Question")
+    st.radio("When do you think LEGO became the first company in Denmark to use a plastic injection-molding machine for toys?", ["1945", "1957", "1947", "1938"])
+    print()
 
+    print()
     st.subheader("The Different Types of Lego Pieces in General")
     st.image("generalpieces.jpg")
     st.write("Think to yourself, which piece do you think is the most common?")
@@ -197,7 +204,7 @@ def main():
     st.sidebar.markdown("Use the menu below to move through the project.")
 
     page = st.sidebar.radio(
-        "Choose a sidebar tab",
+        "Choose a sidebar tab to learn",
         [
             "Homepage",
             "About Legos",
