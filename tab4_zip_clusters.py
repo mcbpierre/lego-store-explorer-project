@@ -4,7 +4,7 @@ import streamlit as st
 
 
 def get_zip_zone(zip_code, country_name):
-    """Create a regional code from the zip/postal value."""
+    """Creates a regional code from the zip/postal value."""
     zip_text = str(zip_code).strip().upper().replace(" ", "")
     if country_name == "USA":
         return zip_text[:2]
@@ -13,7 +13,7 @@ def get_zip_zone(zip_code, country_name):
 
 #[FUNCRETURN2]
 def prepare_zip_cluster_data(dataframe, country_name):
-    """Return detailed data and a pivot table for zip/postal clusters."""
+    """Returns detailed data and a pivot table for zip/postal clusters."""
     subset = dataframe[dataframe["Country"] == country_name].copy()
     if subset.empty:
         return pd.DataFrame(), pd.DataFrame()
@@ -36,7 +36,7 @@ def prepare_zip_cluster_data(dataframe, country_name):
 
 
 def zip_clusters_section(dataframe):
-    """Render the zip/postal cluster section."""
+    """Renders the zip/postal cluster section."""
     st.header("Zip Code Clusters")
     st.write(
         "This section looks beyond states and provinces to see which regional zip or postal zones contain the most stores."
