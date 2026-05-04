@@ -5,7 +5,7 @@ import streamlit.components.v1 as components
 
 
 def get_store_identity(store_name):
-    """Return the identity label for a store name."""
+    """Returns the identity label for a store name."""
     cleaned_name = str(store_name).strip().lower()
 
     if "mall" in cleaned_name:
@@ -19,7 +19,7 @@ def get_store_identity(store_name):
 
 #[FUNCRETURN2]
 def classify_store_identities(dataframe):
-    """Add identity categories based on store names and return data and counts."""
+    """Adds identity categories based on store names and return data and counts."""
     identity_df = dataframe.copy()
 
     #[LAMBDA]
@@ -31,7 +31,7 @@ def classify_store_identities(dataframe):
 
 
 def create_identity_map(dataframe):
-    """Create a Folium map with markers styled by store identity."""
+    """Creates a Folium map with markers styled by store identity."""
     if dataframe.empty:
         return None
 
@@ -68,7 +68,7 @@ def create_identity_map(dataframe):
 
 
 def store_identities_section(dataframe):
-    """Render the store identity analysis section."""
+    """Renders the store identity analysis section."""
     st.header("Store Identities")
     st.markdown("""The Branding Story\n
                 Does a name define a store or the location?\nI classified stores into 'Malls', 'Centers',and 'Others' based on keywords taken from the names of the stores in the data set. This allows us to see if LEGO prefers traditional Malls or other styles that incorporates an outdoor lifestyle to bring in customers.""")
@@ -125,7 +125,7 @@ def store_identities_section(dataframe):
             st.warning("No USA stores match the selected identity filters.")
 
     with canada_col:
-        st.markdown("### Canada identity map")
+        st.markdown("## Canada identity map")
         canada_identity_map = create_identity_map(canada_identity_df)
         if canada_identity_map is not None:
             components.html(canada_identity_map._repr_html_(), height=930)
