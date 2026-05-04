@@ -6,7 +6,7 @@ import streamlit.components.v1 as components
 
 #[FUNC2P]
 def get_edge_and_center(dataframe, country_name, label_prefix="Store"):
-    """Return edge stores and the center point for a country subset."""
+    """Returns edge stores and the center point for a country subset."""
     country_df = dataframe[dataframe["Country"] == country_name].copy()
     if country_df.empty:
         return None, None, None, None, None
@@ -28,14 +28,14 @@ def get_edge_and_center(dataframe, country_name, label_prefix="Store"):
 
 #[FUNCRETURN2]
 def get_country_view(country_name):
-    """Return map center and zoom level for the selected country."""
+    """Returns map center and zoom level for the selected country."""
     if country_name == "USA":
         return (39.8283, -98.5795), 4
     return (56.1304, -106.3468), 4
 
 
 def create_country_map(dataframe, country_name):
-    """Create a Folium map with store markers and highlighted edge markers."""
+    """Creates a Folium map with store markers and highlighted edge markers."""
     country_df = dataframe[dataframe["Country"] == country_name].copy()
     if country_df.empty:
         return None
@@ -85,7 +85,7 @@ def create_country_map(dataframe, country_name):
 
 
 def build_edge_table(dataframe, country_name):
-    """Return a labeled table summarizing extreme stores for one country."""
+    """Returns a labeled table summarizing extreme stores for one country."""
     north_row, south_row, west_row, east_row, center_data = get_edge_and_center(dataframe, country_name, country_name)
     rows = [
         {"Measure": "Northernmost", "Store": north_row["Store Name"], "City": north_row["City"], "State": north_row["State"]},
@@ -98,7 +98,7 @@ def build_edge_table(dataframe, country_name):
 
 
 def edge_world_section(dataframe):
-    """Render the map and edge analysis section."""
+    """Renders the map and edge analysis section."""
     st.header("Edge of the LEGO World")
     st.write(
         "This section shows how far the LEGO network stretches in each country. The maps highlight the northernmost, southernmost, easternmost, and westernmost stores, plus the average center of the network."
